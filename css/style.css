@@ -1,0 +1,407 @@
+/* ===== לומדים אנגלית — עיצוב ראשי ===== */
+
+:root {
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-light: #dbeafe;
+  --green: #16a34a;
+  --green-light: #dcfce7;
+  --red: #dc2626;
+  --red-light: #fee2e2;
+  --amber: #d97706;
+  --amber-light: #fef3c7;
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --line: #e5e7eb;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Heebo", "Arial Hebrew", "Noto Sans Hebrew", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+/* אנגלית משובצת בתוך טקסט עברי */
+.en {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-weight: 600;
+  color: var(--blue-dark);
+}
+
+/* ===== ניווט עליון ===== */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.topnav-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--blue-dark);
+  text-decoration: none;
+  margin-inline-end: auto;
+  white-space: nowrap;
+}
+
+.topnav a.navlink {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.topnav a.navlink:hover { background: var(--blue-light); color: var(--blue-dark); }
+.topnav a.navlink.active { background: var(--blue); color: #fff; }
+
+/* ===== מבנה עמוד ===== */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+.page-title { font-size: 2rem; font-weight: 800; margin: 0.5rem 0 0.25rem; }
+.page-sub { color: var(--ink-soft); margin: 0 0 1.5rem; font-size: 1.05rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.card h2 { margin-top: 0; }
+
+/* ===== דף הבית ===== */
+.hero {
+  background: linear-gradient(135deg, var(--blue) 0%, #4f46e5 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 2.2rem 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 { margin: 0 0 0.5rem; font-size: 2.2rem; }
+.hero p { margin: 0; font-size: 1.15rem; opacity: 0.95; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.tile {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.2rem;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.tile:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); }
+.tile .tile-icon { font-size: 2rem; }
+.tile h3 { margin: 0.5rem 0 0.25rem; color: var(--blue-dark); }
+.tile p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+.path-steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+.path-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0.4rem 2.6rem 0.4rem 0;
+  margin-bottom: 0.35rem;
+}
+.path-steps li::before {
+  content: counter(step);
+  position: absolute;
+  right: 0;
+  top: 0.45rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+/* ===== טבלאות ===== */
+.table-wrap { overflow-x: auto; }
+
+table.study {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  background: var(--card);
+}
+
+table.study th {
+  background: var(--blue-light);
+  color: var(--blue-dark);
+  padding: 0.55rem 0.75rem;
+  text-align: right;
+  border-bottom: 2px solid var(--blue);
+  white-space: nowrap;
+}
+
+table.study td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+table.study tr:nth-child(even) td { background: #fbfdff; }
+
+td.en-cell, th.en-cell { direction: ltr; text-align: left; }
+
+/* ===== כפתור הקראה ===== */
+.speak-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.15rem 0.5rem;
+  transition: background 0.15s;
+}
+.speak-btn:hover { background: var(--blue-light); }
+
+/* ===== טאבים (אוצר מילים) ===== */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tab-btn {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tab-btn:hover { border-color: var(--blue); color: var(--blue-dark); }
+.tab-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+/* ===== דקדוק ===== */
+.grammar-layout { display: grid; grid-template-columns: 220px 1fr; gap: 1.25rem; align-items: start; }
+.grammar-layout > * { min-width: 0; }
+
+.side-nav {
+  position: sticky;
+  top: 4.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+}
+
+.side-nav a {
+  display: block;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+
+.side-nav a:hover { background: var(--blue-light); color: var(--blue-dark); }
+
+.rule-box {
+  background: var(--blue-light);
+  border-right: 4px solid var(--blue);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  font-weight: 600;
+}
+
+.tip-box {
+  background: var(--amber-light);
+  border-right: 4px solid var(--amber);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+}
+
+.example {
+  background: #f9fafb;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  margin: 0.5rem 0;
+}
+
+.example .en { font-size: 1.05rem; }
+.example .he-trans { color: var(--ink-soft); font-size: 0.95rem; }
+
+/* ===== תרגול: חידון ===== */
+.quiz-choice-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.6rem; margin: 0.75rem 0; }
+
+.quiz-option {
+  border: 2px solid var(--line);
+  background: var(--card);
+  font-family: inherit;
+  font-size: 1.05rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+}
+
+.quiz-option:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-light); }
+.quiz-option:disabled { cursor: default; }
+.quiz-option.correct { border-color: var(--green); background: var(--green-light); font-weight: 700; }
+.quiz-option.wrong { border-color: var(--red); background: var(--red-light); }
+
+.quiz-question { font-size: 1.25rem; font-weight: 700; margin: 0.5rem 0; }
+.quiz-progress { color: var(--ink-soft); font-size: 0.95rem; }
+
+.quiz-feedback { min-height: 1.6rem; font-weight: 700; }
+.quiz-feedback.good { color: var(--green); }
+.quiz-feedback.bad { color: var(--red); }
+
+.score-big { font-size: 2.6rem; font-weight: 800; color: var(--blue-dark); }
+
+.btn {
+  display: inline-block;
+  border: none;
+  background: var(--blue);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.6rem 1.4rem;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.btn:hover { background: var(--blue-dark); }
+.btn.secondary { background: var(--card); color: var(--blue-dark); border: 2px solid var(--blue); }
+.btn.secondary:hover { background: var(--blue-light); }
+
+/* ===== כרטיסיות (Flashcards) ===== */
+.flashcard-zone { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+
+.flashcard {
+  width: min(420px, 100%);
+  height: 220px;
+  perspective: 900px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 1.8rem;
+  font-weight: 800;
+  padding: 1rem;
+}
+
+.flashcard-front { background: var(--blue); color: #fff; }
+.flashcard-back { background: var(--card); border: 2px solid var(--blue); color: var(--ink); transform: rotateY(180deg); }
+.flashcard-face .small { font-size: 1rem; font-weight: 500; opacity: 0.85; }
+
+.flash-controls { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; }
+
+/* ===== פוטר ===== */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 1rem 2rem;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  background: var(--card);
+}
+
+/* ===== סטטיסטיקות התקדמות ===== */
+.stats-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.stat {
+  flex: 1;
+  min-width: 140px;
+  background: var(--blue-light);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+.stat .stat-num { font-size: 1.7rem; font-weight: 800; color: var(--blue-dark); }
+.stat .stat-label { font-size: 0.9rem; color: var(--ink-soft); }
+
+/* ===== מובייל ===== */
+@media (max-width: 720px) {
+  .grammar-layout { grid-template-columns: 1fr; }
+  .side-nav { position: static; }
+  .hero h1 { font-size: 1.7rem; }
+  .page-title { font-size: 1.6rem; }
+  .brand { margin-inline-end: 0; width: 100%; text-align: center; }
+  .topnav-inner { justify-content: center; }
+}
