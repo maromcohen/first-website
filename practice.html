@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>תרגול — לומדים אנגלית</title>
-  <meta name="description" content="חידונים וכרטיסיות זיכרון לתרגול אנגלית בסיסית: אוצר מילים ודקדוק, עם מעקב התקדמות.">
+  <meta name="description" content="חידונים, תרגול שאלות אמירנ\"ט וכרטיסיות זיכרון — עם מעקב התקדמות.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -14,7 +14,12 @@
       <a class="navlink" href="index.html">דף הבית</a>
       <a class="navlink" href="alphabet.html">אלפבית</a>
       <a class="navlink" href="vocabulary.html">מילים</a>
-      <a class="navlink" href="grammar.html">דקדוק</a>
+      <a class="navlink" href="grammar.html">דקדוק א'</a>
+      <a class="navlink" href="grammar2.html">דקדוק ב'</a>
+      <a class="navlink" href="grammar3.html">דקדוק ג'</a>
+      <a class="navlink" href="amirnet.html">אמירנ"ט</a>
+      <a class="navlink" href="simulation.html">סימולציה</a>
+      <a class="navlink" href="study-plan.html">תוכנית</a>
       <a class="navlink" href="practice.html">תרגול</a>
     </div>
   </nav>
@@ -29,11 +34,19 @@
     </div>
 
     <div class="card" id="quiz-menu">
-      <h2>📝 חידון — 10 שאלות</h2>
-      <p>בוחרים תשובה אחת מתוך ארבע. אחרי כל תשובה תקבלו הסבר קצר, ובסוף — ציון.</p>
+      <h2>📝 חידונים — 10 שאלות עם הסבר על כל תשובה</h2>
+      <h3>יסודות (שלבים 1-2)</h3>
       <div class="flash-controls" style="justify-content:flex-start">
         <button class="btn" type="button" onclick="startQuiz('vocab')">חידון מילים 📚</button>
-        <button class="btn" type="button" onclick="startQuiz('grammar')">חידון דקדוק ✏️</button>
+        <button class="btn" type="button" onclick="startQuiz('grammar')">דקדוק בסיסי ✏️</button>
+        <button class="btn" type="button" onclick="startQuiz('grammar2')">דקדוק מתקדם 🎓</button>
+      </div>
+      <h3 style="margin-top:1.25rem">תרגול אמירנ"ט לפי סוג שאלה (בלי טיימר)</h3>
+      <p style="color:var(--ink-soft)">שאלות אמיתיות בסגנון המבחן, בקצב שלכם. לתרגול עם טיימר — <a href="simulation.html">לסימולציה המלאה</a>.</p>
+      <div class="flash-controls" style="justify-content:flex-start">
+        <button class="btn" type="button" onclick="startQuiz('completion')">השלמת משפטים 📝</button>
+        <button class="btn" type="button" onclick="startQuiz('restatement')">ניסוח מחדש 🔄</button>
+        <button class="btn" type="button" onclick="startQuiz('reading')">קטע קריאה 📖</button>
       </div>
     </div>
 
@@ -50,8 +63,8 @@
     <div class="card">
       <h2>💡 איך לתרגל נכון?</h2>
       <p>✔️ עשו חידון קצר כל יום — גם 5 דקות עוזרות.</p>
-      <p>✔️ טעיתם בשאלה? קראו את ההסבר, חזרו לעמוד <a href="grammar.html">הדקדוק</a> או <a href="vocabulary.html">המילים</a>, ונסו שוב.</p>
-      <p>✔️ בכרטיסיות — אמרו את המילה <strong>בקול רם</strong> לפני שהופכים את הכרטיס.</p>
+      <p>✔️ טעיתם בשאלה? קראו את ההסבר, חזרו לעמוד הדקדוק המתאים, ונסו שוב.</p>
+      <p>✔️ מתכוננים לאמירנ"ט? עקבו אחרי <a href="study-plan.html">תוכנית 30 הימים</a> — היא משלבת את כל התרגולים כאן בסדר הנכון.</p>
     </div>
   </main>
 
@@ -60,6 +73,8 @@
   </footer>
 
   <script src="js/data.js"></script>
+  <script src="js/data2.js"></script>
+  <script src="js/amirnet-data.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

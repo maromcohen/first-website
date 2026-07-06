@@ -396,6 +396,110 @@ footer {
 .stat .stat-num { font-size: 1.7rem; font-weight: 800; color: var(--blue-dark); }
 .stat .stat-label { font-size: 0.9rem; color: var(--ink-soft); }
 
+/* ===== סימולציית אמירנ"ט ===== */
+.sim-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.sim-timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--blue-dark);
+  background: var(--blue-light);
+  border-radius: 10px;
+  padding: 0.2rem 0.8rem;
+  direction: ltr;
+}
+
+.sim-timer.low { color: #fff; background: var(--red); animation: pulse 1s infinite; }
+
+@keyframes pulse { 50% { opacity: 0.65; } }
+
+.q-dots { display: flex; gap: 0.4rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+
+.q-dot {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--card);
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.q-dot.answered { background: var(--green-light); border-color: var(--green); }
+.q-dot.current { border-color: var(--blue); background: var(--blue); color: #fff; }
+
+.sim-passage {
+  background: #fffef5;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  max-height: 320px;
+  overflow-y: auto;
+  text-align: left;
+  line-height: 1.65;
+}
+
+.sim-passage h3 { margin-top: 0; }
+
+.sim-choices { display: grid; gap: 0.6rem; margin: 0.75rem 0; }
+.sim-choice { text-align: left; }
+.sim-choice.chosen { border-color: var(--blue); background: var(--blue-light); font-weight: 700; }
+
+.sim-nav { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 0.75rem 0; }
+
+.sim-review { border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.9rem; margin-bottom: 0.6rem; }
+.sim-review summary { font-weight: 700; cursor: pointer; }
+
+/* ===== תוכנית 30 יום ===== */
+.plan-day {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.5rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.plan-day:last-of-type { border-bottom: none; }
+
+.plan-day input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.25rem;
+  accent-color: var(--green);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.plan-day:has(input:checked) span { text-decoration: line-through; color: var(--ink-soft); }
+
+.planbar-wrap {
+  background: var(--line);
+  border-radius: 999px;
+  height: 1.1rem;
+  overflow: hidden;
+}
+
+.planbar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  border-radius: 999px;
+  transition: width 0.4s;
+}
+
 /* ===== מובייל ===== */
 @media (max-width: 720px) {
   .grammar-layout { grid-template-columns: 1fr; }

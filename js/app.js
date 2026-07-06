@@ -53,18 +53,32 @@ function shuffle(arr) {
   return a;
 }
 
+/* ========== איחוד אוצר המילים מכל הרמות ========== */
+function getAllVocab() {
+  const merged = Object.assign({}, VOCAB);
+  if (typeof VOCAB2 !== "undefined") Object.assign(merged, VOCAB2);
+  return merged;
+}
+
+function getAllDecks() {
+  const merged = Object.assign({}, FLASHCARD_DECKS);
+  if (typeof FLASHCARD_DECKS2 !== "undefined") Object.assign(merged, FLASHCARD_DECKS2);
+  return merged;
+}
+
 /* ========== עמוד אוצר מילים ========== */
 function initVocabulary() {
   const tabsEl = document.getElementById("vocab-tabs");
   const contentEl = document.getElementById("vocab-content");
   if (!tabsEl || !contentEl) return;
 
-  const keys = Object.keys(VOCAB);
+  const ALL = getAllVocab();
+  const keys = Object.keys(ALL);
   keys.forEach((key, i) => {
     const btn = document.createElement("button");
     btn.className = "tab-btn" + (i === 0 ? " active" : "");
     btn.type = "button";
-    btn.textContent = `${VOCAB[key].icon} ${VOCAB[key].title}`;
+    btn.textContent = `${ALL[key].icon} ${ALL[key].title}`;
     btn.addEventListener("click", () => {
       tabsEl.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
@@ -77,7 +91,7 @@ function initVocabulary() {
 }
 
 function renderVocabCategory(key, contentEl) {
-  const cat = VOCAB[key];
+  const cat = getAllVocab()[key];
   let rows = cat.words.map(w => `
     <tr>
       <td class="en-cell"><span class="en">${w.en}</span></td>
@@ -131,9 +145,9 @@ const QUIZ_LENGTH = 10;
 let quizState = null;
 
 function buildVocabQuestions() {
-  // בונים שאלות "מה הפירוש של..." מתוך אוצר המילים
+  // בונים שאלות "מה הפירוש של..." מתוך אוצר המילים (כל הרמות)
   const all = [];
-  Object.values(VOCAB).forEach(cat => cat.words.forEach(w => all.push(w)));
+  Object.values(getAllVocab()).forEach(cat => cat.words.forEach(w => all.push(w)));
   const picked = shuffle(all).slice(0, 40);
   return picked.map(w => {
     const wrong = shuffle(all.filter(x => x.he !== w.he)).slice(0, 3).map(x => x.he);
@@ -149,12 +163,31 @@ function buildVocabQuestions() {
 }
 
 function startQuiz(kind) {
-  const pool = kind === "vocab" ? buildVocabQuestions() : shuffle(GRAMMAR_QUESTIONS);
+  let pool;
+  let passageHtml = null;
+
+  if (kind === "vocab") {
+    pool = buildVocabQuestions();
+  } else if (kind === "grammar2" && typeof GRAMMAR_QUESTIONS2 !== "undefined") {
+    pool = shuffle(GRAMMAR_QUESTIONS2);
+  } else if (kind === "completion" && typeof AMIRNET_COMPLETIONS !== "undefined") {
+    pool = shuffle(AMIRNET_COMPLETIONS);
+  } else if (kind === "restatement" && typeof AMIRNET_RESTATEMENTS !== "undefined") {
+    pool = shuffle(AMIRNET_RESTATEMENTS);
+  } else if (kind === "reading" && typeof AMIRNET_PASSAGES !== "undefined") {
+    const passage = AMIRNET_PASSAGES[Math.floor(Math.random() * AMIRNET_PASSAGES.length)];
+    pool = passage.questions.slice();
+    passageHtml = `<div class="sim-passage" dir="ltr"><h3>${passage.title}</h3>${passage.text.split("\n\n").map(p => `<p>${p}</p>`).join("")}</div>`;
+  } else {
+    pool = shuffle(GRAMMAR_QUESTIONS);
+  }
+
   quizState = {
     kind,
     questions: pool.slice(0, QUIZ_LENGTH),
     index: 0,
-    score: 0
+    score: 0,
+    passageHtml
   };
   document.getElementById("quiz-menu").style.display = "none";
   document.getElementById("quiz-area").style.display = "block";
@@ -172,12 +205,13 @@ function renderQuizQuestion() {
 
   const q = s.questions[s.index];
   const options = q.choices.map((c, i) =>
-    `<button class="quiz-option" type="button" data-i="${i}">${c}</button>`).join("");
+    `<button class="quiz-option" type="button" dir="auto" data-i="${i}">${c}</button>`).join("");
 
   area.innerHTML = `
     <div class="card">
       <div class="quiz-progress">שאלה ${s.index + 1} מתוך ${s.questions.length} · ניקוד: ${s.score}</div>
-      <div class="quiz-question">${q.q} ${q.speakText ? speakBtn(q.speakText) : ""}</div>
+      ${s.passageHtml || ""}
+      <div class="quiz-question" dir="auto">${q.q} ${q.speakText ? speakBtn(q.speakText) : ""}</div>
       <div class="quiz-choice-row">${options}</div>
       <div class="quiz-feedback" id="quiz-feedback"></div>
       <button class="btn" id="quiz-next" type="button" style="display:none">לשאלה הבאה ←</button>
@@ -255,9 +289,10 @@ function backToQuizMenu() {
 let flashState = null;
 
 function startFlashcards(deckKey) {
-  const deck = FLASHCARD_DECKS[deckKey];
+  const deck = getAllDecks()[deckKey];
+  const ALL = getAllVocab();
   const words = [];
-  deck.categories.forEach(k => VOCAB[k].words.forEach(w => words.push(w)));
+  deck.categories.forEach(k => ALL[k].words.forEach(w => words.push(w)));
   flashState = { words: shuffle(words), index: 0, flipped: false };
 
   document.getElementById("flash-menu").style.display = "none";
@@ -339,7 +374,7 @@ function renderProgressStats() {
 function initPractice() {
   const flashMenu = document.getElementById("flash-deck-buttons");
   if (flashMenu) {
-    Object.entries(FLASHCARD_DECKS).forEach(([key, deck]) => {
+    Object.entries(getAllDecks()).forEach(([key, deck]) => {
       const btn = document.createElement("button");
       btn.className = "btn secondary";
       btn.type = "button";
@@ -351,9 +386,44 @@ function initPractice() {
   renderProgressStats();
 }
 
+/* ========== תוכנית 30 יום — צ'קבוקסים ופס התקדמות ========== */
+function initStudyPlan() {
+  const checks = document.querySelectorAll(".plan-check");
+  if (!checks.length) return;
+
+  const progress = loadProgress();
+  progress.planDays = progress.planDays || {};
+
+  function refreshBar() {
+    const done = Object.values(progress.planDays).filter(Boolean).length;
+    const pct = Math.round((done / checks.length) * 100);
+    const bar = document.getElementById("plan-bar");
+    const label = document.getElementById("plan-bar-label");
+    if (bar) bar.style.width = pct + "%";
+    if (label) {
+      label.textContent = done === 0
+        ? "עוד לא סימנתם ימים — יום 1 מחכה לכם!"
+        : `הושלמו ${done} מתוך ${checks.length} ימים (${pct}%)` + (done === checks.length ? " — סיימתם את כל התוכנית! בהצלחה במבחן! 🍀" : "");
+    }
+  }
+
+  checks.forEach(chk => {
+    const day = chk.dataset.day;
+    chk.checked = !!progress.planDays[day];
+    chk.addEventListener("change", () => {
+      progress.planDays[day] = chk.checked;
+      saveProgress(progress);
+      refreshBar();
+    });
+  });
+
+  refreshBar();
+}
+
 /* ---------- אתחול לפי עמוד ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   initVocabulary();
   initAlphabet();
   initPractice();
+  initStudyPlan();
 });

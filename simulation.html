@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>סימולציית אמירנ"ט — לומדים אנגלית</title>
+  <meta name="description" content="סימולציה מלאה של מבחן אמירנ\"ט עם טיימר אמיתי לכל פרק: השלמת משפטים, ניסוח מחדש והבנת הנקרא, כולל הערכת ציון.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="index.html">🇮🇱 לומדים אנגלית 🇬🇧</a>
+      <a class="navlink" href="index.html">דף הבית</a>
+      <a class="navlink" href="alphabet.html">אלפבית</a>
+      <a class="navlink" href="vocabulary.html">מילים</a>
+      <a class="navlink" href="grammar.html">דקדוק א'</a>
+      <a class="navlink" href="grammar2.html">דקדוק ב'</a>
+      <a class="navlink" href="grammar3.html">דקדוק ג'</a>
+      <a class="navlink" href="amirnet.html">אמירנ"ט</a>
+      <a class="navlink" href="simulation.html">סימולציה</a>
+      <a class="navlink" href="study-plan.html">תוכנית</a>
+      <a class="navlink" href="practice.html">תרגול</a>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="page-title">⏱️ סימולציית אמירנ"ט מלאה</h1>
+    <p class="page-sub">בדיוק כמו במבחן האמיתי: 6 פרקים, טיימר לכל פרק, בלי חזרה לפרקים קודמים — והרמה מסתגלת להצלחה שלכם.</p>
+
+    <div id="sim-intro">
+      <div class="card">
+        <h2>לפני שמתחילים — כללי הסימולציה</h2>
+        <div class="table-wrap">
+          <table class="study">
+            <thead><tr><th>פרק</th><th>סוג</th><th>שאלות</th><th>זמן</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>השלמת משפטים</td><td>4</td><td>4 דקות</td></tr>
+              <tr><td>2</td><td>השלמת משפטים</td><td>4</td><td>4 דקות</td></tr>
+              <tr><td>3</td><td>ניסוח מחדש</td><td>3</td><td>6 דקות</td></tr>
+              <tr><td>4</td><td>השלמת משפטים</td><td>4</td><td>4 דקות</td></tr>
+              <tr><td>5</td><td>ניסוח מחדש</td><td>3</td><td>6 דקות</td></tr>
+              <tr><td>6</td><td>הבנת הנקרא</td><td>5</td><td>15 דקות</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>⏰ סה"כ 23 שאלות, כ-39 דקות. בתוך פרק אפשר לדלג בין שאלות ולשנות תשובות; כשהזמן נגמר — הפרק נסגר ועוברים הלאה, כמו במבחן האמיתי.</p>
+        <p>🧠 הסימולציה אדפטיבית: פרק שהלך טוב יעלה את רמת השאלות בפרק הבא. אל תיבהלו אם נהיה קשה — זה סימן שאתם מצליחים!</p>
+        <p>💡 <strong>לפני הסימולציה הראשונה</strong> מומלץ לקרוא את <a href="amirnet.html">מדריך האסטרטגיות</a>.</p>
+        <div id="sim-history" style="margin-top:0.75rem"></div>
+        <p style="text-align:center;margin-top:1.25rem">
+          <button class="btn" type="button" id="sim-start" style="font-size:1.2rem;padding:0.8rem 2.2rem">להתחלת הסימולציה ▶</button>
+        </p>
+      </div>
+    </div>
+
+    <div id="sim-area" style="display:none"></div>
+  </main>
+
+  <footer>
+    לומדים אנגלית — אתר חינמי ללימוד אנגלית בסיסית לדוברי עברית 🇮🇱
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/data2.js"></script>
+  <script src="js/amirnet-data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/simulation.js"></script>
+</body>
+</html>
